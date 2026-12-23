@@ -55,6 +55,19 @@ jobs:
           $cert = Import-PfxCertificate -FilePath signing\ScarlettDev.pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
           Write-Host "Signing certificate $($cert.Thumbprint), valid until $($cert.NotAfter.ToString('yyyy-MM-dd'))"
 
+      - name: Give each build its own version
+        # Windows won't install a package over one with the same version but other content,
+        # so the fourth part of the version is this workflow's run number.
+        shell: pwsh
+        run: |
+          foreach ($path in 'Scarlett\Package.appxmanifest', 'ScarlettWidget\Package.appxmanifest') {
+            [xml]$m = Get-Content $path
+            $v = [version]$m.Package.Identity.Version
+            $m.Package.Identity.Version = "$($v.Major).$($v.Minor).$($v.Build).$env:GITHUB_RUN_NUMBER"
+            $m.Save((Resolve-Path $path))
+            Write-Host "$path -> $($m.Package.Identity.Version)"
+          }
+
       - name: Build the installer
         shell: powershell
         run: powershell -ExecutionPolicy Bypass -File scripts\package.ps1 -Platform x64
