@@ -2127,29 +2127,31 @@ namespace ScarlettWidget
 
     /// <summary>
     /// Texts for the widget in the user's language. T returns the English text it is given, unless Windows' first
-    /// preferred language is Spanish and the text is in the table below. F is T with {0}, {1} filled in.
+    /// preferred language is Spanish or French and the text is in its table below. F is T with {0}, {1} filled in.
     /// Short on purpose: the widget has little room, as in English.
     /// </summary>
     internal static class Loc
     {
-        private static readonly bool Spanish = DetectSpanish();
-
-        private static bool DetectSpanish()
+        private static Dictionary<string, string> DetectTable()
         {
             try
             {
                 foreach (var tag in global::Windows.System.UserProfile.GlobalizationPreferences.Languages)
-                    return tag.StartsWith("es", StringComparison.OrdinalIgnoreCase);
+                {
+                    if (tag.StartsWith("es", StringComparison.OrdinalIgnoreCase)) return Es;
+                    if (tag.StartsWith("fr", StringComparison.OrdinalIgnoreCase)) return Fr;
+                    return null;
+                }
             }
             catch { }
-            return false;
+            return null;
         }
 
         public static string T(string en)
         {
-            if (!Spanish || string.IsNullOrEmpty(en)) return en;
-            string es;
-            return Es.TryGetValue(en, out es) ? es : en;
+            if (Table == null || string.IsNullOrEmpty(en)) return en;
+            string tr;
+            return Table.TryGetValue(en, out tr) ? tr : en;
         }
 
         public static string F(string en, params object[] args)
@@ -2306,5 +2308,156 @@ namespace ScarlettWidget
             ["Battery care"] = "Cuidado de batería",
             ["Stops charging at this level to keep the battery healthy when you play plugged in."] = "Deja de cargar en este nivel para cuidar la batería cuando juegas enchufado.",
         };
+
+        private static readonly Dictionary<string, string> Fr = new Dictionary<string, string>
+        {
+            ["Windows"] = "Windows",
+            ["Silent"] = "Silencieux",
+            ["Performance"] = "Performance",
+            ["Turbo"] = "Turbo",
+            ["Manual"] = "Manuel",
+            ["Automatic"] = "Automatique",
+            ["Red"] = "Rouge",
+            ["Orange"] = "Orange",
+            ["Yellow"] = "Jaune",
+            ["Green"] = "Vert",
+            ["Cyan"] = "Cyan",
+            ["Blue"] = "Bleu",
+            ["Purple"] = "Violet",
+            ["Pink"] = "Rose",
+            ["White"] = "Blanc",
+            ["Custom"] = "Perso",
+            ["Static"] = "Fixe",
+            ["Breathing"] = "Respiration",
+            ["Colour cycle"] = "Cycle couleurs",
+            ["Rainbow"] = "Arc-en-ciel",
+            ["Low"] = "Faible",
+            ["Medium"] = "Moyenne",
+            ["High"] = "Élevée",
+            [" · charging"] = " · en charge",
+            [" · {0} left"] = " · {0} restantes",
+            ["Battery life"] = "Autonomie",
+            ["Dynamic"] = "Dynamique",
+            ["Off"] = "Désact.",
+            ["On"] = "Activé",
+            ["Not available"] = "Indispo.",
+            ["Couldn't close it"] = "Fermeture impossible",
+            ["Settings not changed"] = "Inchangé",
+            ["Didn't start"] = "Non lancé",
+            ["Game wasn't in front"] = "Jeu pas au 1er plan",
+            ["Can't press its shortcut"] = "Raccourci impossible",
+            ["Asked to scale"] = "Échelle demandée",
+            ["Looked scaled already"] = "Déjà à l'échelle",
+            ["Running"] = "Actif",
+            ["Not running"] = "Inactif",
+            ["Use Scarlett performance control"] = "Contrôle par Scarlett",
+            ["Scarlett isn't running or hasn't answered yet. The Command Center works together with the Scarlett app."] = "Scarlett ne tourne pas ou n'a pas encore répondu. Le Command Center fonctionne avec l'appli Scarlett.",
+            ["Power"] = "Alimentation",
+            ["Select"] = "Choisir",
+            ["Options"] = "Options",
+            ["Adjust"] = "Régler",
+            ["Done"] = "OK",
+            ["Hold"] = "Maintenir",
+            ["Brightness"] = "Luminosité",
+            ["Volume"] = "Volume",
+            ["Overlay"] = "Overlay",
+            ["RSR"] = "RSR",
+            ["FSR 4.1"] = "FSR 4.1",
+            ["AFMF"] = "AFMF",
+            ["FPS limit"] = "Limite FPS",
+            ["Game preset"] = "Préréglage",
+            ["Desktop controls"] = "Cmd. bureau",
+            ["More settings"] = "Plus de réglages",
+            ["Also running: {0}."] = "Tourne aussi : {0}.",
+            ["It can change what Scarlett sets."] = "Il peut modifier ce que règle Scarlett.",
+            ["They can change what Scarlett sets."] = "Ils peuvent modifier ce que règle Scarlett.",
+            ["In control of performance. A lets Scarlett control it instead."] = "Contrôle les performances. A laisse Scarlett les contrôler à la place.",
+            ["Left and Right change a setting here; A opens its options."] = "Gauche et Droite changent un réglage ici ; A ouvre ses options.",
+            ["Resolution"] = "Définition",
+            ["Refresh rate"] = "Rafraîchissement",
+            ["Fan mode"] = "Ventilateur",
+            ["CPU boost"] = "Boost CPU",
+            ["Lossless Scaling"] = "Lossless Scaling",
+            ["Stick lighting"] = "Lumières sticks",
+            ["Charge limit"] = "Limite de charge",
+            ["Keyboard"] = "Clavier",
+            ["Screenshot"] = "Capture",
+            ["Task Manager"] = "Gest. des tâches",
+            ["Tools"] = "Outils",
+            ["Minimal"] = "Minimal",
+            ["Row"] = "Rangée",
+            ["Compact"] = "Compact",
+            ["Full"] = "Complet",
+            ["Top left"] = "Haut gauche",
+            ["Top"] = "Haut",
+            ["Top right"] = "Haut droite",
+            ["Bottom left"] = "Bas gauche",
+            ["Bottom right"] = "Bas droite",
+            ["FPS"] = "FPS",
+            ["CPU"] = "CPU",
+            ["GPU"] = "GPU",
+            ["Temps"] = "Temp.",
+            ["APU power"] = "Puiss. APU",
+            ["Total draw"] = "Conso totale",
+            ["RAM"] = "RAM",
+            ["Battery"] = "Batterie",
+            ["Fan"] = "Ventilateur",
+            ["Scarlett controls performance."] = "Scarlett contrôle les performances.",
+            ["{0} is in control, so modes and game presets can't be set from here. Scarlett can take over power modes and game presets from it."] = "{0} a le contrôle, donc les modes et préréglages de jeu ne se règlent pas d'ici. Scarlett peut reprendre le contrôle des modes d'alimentation et des préréglages.",
+            ["Performance overlay"] = "Overlay perf.",
+            ["Drawn on top of the game by Scarlett, so it shows up in screenshots and recordings too."] = "Affiché par Scarlett par-dessus le jeu, il apparaît donc aussi dans les captures et enregistrements.",
+            ["The frame counter needs a one-time setup: Windows asks for admin permission once."] = "Le compteur d'images nécessite une configuration unique : Windows demande une fois l'autorisation d'un administrateur.",
+            ["Frame counter set up. Sign out and back in (or restart) to turn it on, or approve once more to turn it on now."] = "Compteur d'images configuré. Déconnectez-vous puis reconnectez-vous (ou redémarrez) pour l'activer, ou acceptez une fois de plus pour l'activer maintenant.",
+            ["Set up frame counter"] = "Configurer le compteur",
+            ["Approve the admin prompt on screen…"] = "Acceptez la demande d'administrateur à l'écran…",
+            ["Style"] = "Style",
+            ["Position"] = "Position",
+            ["Size"] = "Taille",
+            ["Small"] = "Petit",
+            ["Large"] = "Grand",
+            ["Edit what a style shows"] = "Modifier ce qu'affiche un style",
+            ["{0} shows"] = "Contenu de {0}",
+            ["AMD graphics"] = "Graphismes AMD",
+            ["These need an AMD Radeon graphics driver with ADLX support."] = "Ils nécessitent un pilote graphique AMD Radeon compatible ADLX.",
+            ["FSR 4.1 upgrades games made with FSR 3.1 or newer to AMD's FSR 4.1 upscaler, for a sharper picture. Turn on FSR in the game's own settings too. It can cost a few frames."] = "FSR 4.1 fait passer les jeux conçus avec FSR 3.1 ou plus récent au upscaler FSR 4.1 d'AMD, pour une image plus nette. Activez aussi FSR dans les paramètres du jeu. Peut coûter quelques images par seconde.",
+            ["RSR (Radeon Super Resolution) upscales games that run full screen at a lower resolution than the display. Lower the game's resolution, or change Resolution in More settings."] = "RSR (Radeon Super Resolution) met à l'échelle les jeux en plein écran qui tournent à une définition inférieure à celle de l'écran. Baissez la définition du jeu, ou changez Définition dans Plus de réglages.",
+            ["RSR sharpness"] = "Netteté RSR",
+            ["Frame generation (AFMF)"] = "Génération d'images (AFMF)",
+            ["Image sharpening"] = "Accentuation",
+            ["Sharpening amount"] = "Intensité",
+            ["Frame rate limit"] = "Limite d'images",
+            ["Cooling"] = "Refroidissement",
+            ["Automatic follows the power limit. Silent, Performance or Turbo keeps the fans on that profile at any limit."] = "Automatique suit la limite de puissance. Silencieux, Performance ou Turbo garde les ventilateurs sur ce profil quelle que soit la limite.",
+            ["The controller works as a mouse and keyboard in {0}: the right stick moves the pointer, the left one scrolls. Hold Menu there to see the layout."] = "La manette fonctionne comme souris et clavier dans {0} : le stick droit déplace le pointeur, le gauche fait défiler. Maintenez Menu pour voir la disposition.",
+            ["The controller works as a mouse and keyboard: the right stick moves the pointer, the left one scrolls. Hold Menu there to see the layout."] = "La manette fonctionne comme souris et clavier : le stick droit déplace le pointeur, le gauche fait défiler. Maintenez Menu pour voir la disposition.",
+            ["In {0}"] = "Dans {0}",
+            ["Lets the processor run above its base clock. Off runs cooler and quieter, and saves battery."] = "Permet au processeur de dépasser sa fréquence de base. Désactivé, il chauffe moins, fait moins de bruit et économise la batterie.",
+            ["Scarlett can't set the stick lighting on this device."] = "Scarlett ne peut pas régler l'éclairage des sticks sur cet appareil.",
+            ["Set by {0}. Needs Scarlett performance control."] = "Réglé par {0}. Nécessite le contrôle des performances de Scarlett.",
+            ["Set by {0}, which is running beside Scarlett."] = "Réglé par {0}, qui tourne à côté de Scarlett.",
+            ["The light rings around the sticks."] = "Les anneaux lumineux autour des sticks.",
+            ["Left as it is until you change something here."] = "Laissé tel quel jusqu'à ce que vous changiez quelque chose ici.",
+            ["Colour cycle and Rainbow choose their own colours."] = "Cycle couleurs et Arc-en-ciel choisissent leurs propres couleurs.",
+            ["Colour"] = "Couleur",
+            ["Effect"] = "Effet",
+            ["Lossless Scaling wasn't found."] = "Lossless Scaling est introuvable.",
+            ["Start a game to use Lossless Scaling with it. Scarlett starts Lossless Scaling if it isn't running, goes back to the game and presses its shortcut."] = "Lancez un jeu pour l'utiliser avec Lossless Scaling. Scarlett lance Lossless Scaling s'il ne tourne pas, revient au jeu et appuie sur son raccourci.",
+            ["Scarlett can't press Lossless Scaling's shortcut ({0}). Set a letter, number or F key for it in Lossless Scaling."] = "Scarlett ne peut pas appuyer sur le raccourci de Lossless Scaling ({0}). Définissez-lui une lettre, un chiffre ou une touche F dans Lossless Scaling.",
+            ["Frame generation for {0}. Each change restarts Lossless Scaling with it, which takes a few seconds. "] = "Génération d'images pour {0}. Chaque changement relance Lossless Scaling avec ce réglage, ce qui prend quelques secondes. ",
+            ["Its own frame counter is turned off: the overlay shows the game's frame rate and the one on screen."] = "Son propre compteur d'images est désactivé : l'overlay affiche les images par seconde du jeu et celles à l'écran.",
+            ["Frame generation"] = "Génération d'images",
+            ["Scarlett can't change Lossless Scaling's settings file, so choose frame generation in its own window. Open Lossless Scaling once, then try again."] = "Scarlett ne peut pas modifier le fichier de réglages de Lossless Scaling, choisissez donc la génération d'images dans sa propre fenêtre. Ouvrez Lossless Scaling une fois, puis réessayez.",
+            ["Scale this game presses its shortcut ({0}) with its settings as they are, for upscaling. Choose again to stop."] = "Mettre ce jeu à l'échelle appuie sur son raccourci ({0}) avec ses réglages actuels, pour la mise à l'échelle. Choisissez à nouveau pour arrêter.",
+            ["Scale this game"] = "Mettre ce jeu à l'échelle",
+            ["Scale when {0} starts"] = "Mettre à l'échelle au lancement de {0}",
+            ["AMD Fluid Motion Frames is on as well. Generating frames with both at once usually looks worse: turn one of them off."] = "AMD Fluid Motion Frames est aussi activé. Générer des images avec les deux à la fois donne généralement un moins bon résultat : désactivez l'un des deux.",
+            ["Open Lossless Scaling"] = "Ouvrir Lossless Scaling",
+            ["Display"] = "Affichage",
+            ["(native)"] = "(native)",
+            ["Battery care"] = "Protection batterie",
+            ["Stops charging at this level to keep the battery healthy when you play plugged in."] = "Arrête la charge à ce niveau pour préserver la batterie quand vous jouez sur secteur.",
+        };
+
+        private static readonly Dictionary<string, string> Table = DetectTable();
     }
 }
