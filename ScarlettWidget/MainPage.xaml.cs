@@ -1213,6 +1213,8 @@ namespace ScarlettWidget
             Place(SliderTile("\uE767", "Volume", "volume", st => st.Obj("sys")?.Int("vol"), 5, v => v.ToString(),
                 v => Bridge.Send(Bridge.Cmd("volume").With("v", v))));
             Place(Tile("\uE9D9", "Overlay", st => OverlayName(Ov(st, "style") as string ?? "off"), CycleOverlay, "overlay"));
+            // The touch keyboard for the game or app behind Game Bar, as in More settings → Tools.
+            Place(Tile("\uE765", "Keyboard", st => "Open", () => Action_("keyboard"), null));
             if (s == null) return grid;
             Place(Tile("\uE740", "RSR", st => GfxValue(st, "rsr"), () => ToggleGfx("rsr"), "gfx", st => Gfx(st, "rsr").Supported));
             if (Gfx(s, "fsr4").Supported)
@@ -2232,6 +2234,7 @@ namespace ScarlettWidget
             ["Stick lighting"] = "Luces sticks",
             ["Charge limit"] = "Límite de carga",
             ["Keyboard"] = "Teclado",
+            ["Open"] = "Abrir",
             ["Screenshot"] = "Captura",
             ["Task Manager"] = "Adm. tareas",
             ["Tools"] = "Herramientas",
@@ -2381,6 +2384,7 @@ namespace ScarlettWidget
             ["Stick lighting"] = "Lumières sticks",
             ["Charge limit"] = "Limite de charge",
             ["Keyboard"] = "Clavier",
+            ["Open"] = "Ouvrir",
             ["Screenshot"] = "Capture",
             ["Task Manager"] = "Gest. des tâches",
             ["Tools"] = "Outils",
